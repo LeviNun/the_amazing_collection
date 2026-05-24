@@ -1,26 +1,101 @@
 @import "tailwindcss";
 
+@theme {
+  --color-spider-black: #0a0e27;
+  --color-spider-red: #d92527;
+  --color-spider-blue: #1a2a4a;
+  --color-spider-white: #f5f3f0;
+  --color-spider-yellow: #f4c430;
+  --color-spider-gray: #d1d5db;
+  
+  --font-montserrat: var(--font-montserrat), sans-serif;
+  --font-inter: var(--font-inter), sans-serif;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --font-montserrat: "Montserrat", sans-serif;
+  --font-inter: "Inter", sans-serif;
+  background-color: #0a0e27;
+  color: #f5f3f0;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+html, body {
+  max-width: 100vw;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Custom premium scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0a0e27;
+}
+::-webkit-scrollbar-thumb {
+  background: #d92527;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #c41e1f;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Smooth scroll styling for Lenis */
+html.lenis, html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  scroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
+
+/* Halftone and noise overlays for retro-luxury texture */
+.halftone-red {
+  background-image: radial-gradient(rgba(217, 37, 39, 0.15) 1.5px, transparent 1.5px);
+  background-size: 16px 16px;
+}
+
+.halftone-dark {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 10px 10px;
+}
+
+.noise-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0%200%20200%20200'%20xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter%20id='noiseFilter'%3E%3CfeTurbulence%20type='fractalNoise'%20baseFrequency='0.75'%20numOctaves='3'%20stitchTiles='stitch'/%3E%3C/filter%3E%3Crect%20width='100%25'%20height='100%25'%20filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  opacity: 0.02;
+  pointer-events: none;
+}
+
+/* Hologram scanlines */
+.scanlines {
+  background: linear-gradient(
+    rgba(18, 16, 16, 0) 50%, 
+    rgba(0, 0, 0, 0.25) 50%
+  );
+  background-size: 100% 4px;
+}
+
+/* Premium radial gradient highlights */
+.glow-halo-red {
+  background: radial-gradient(circle at center, rgba(217, 37, 39, 0.15) 0%, transparent 70%);
+}
+
+.glow-halo-blue {
+  background: radial-gradient(circle at center, rgba(26, 42, 74, 0.4) 0%, transparent 75%);
+}
+
+canvas {
+  outline: none;
+  user-select: none;
 }
